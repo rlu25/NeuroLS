@@ -42,56 +42,10 @@ python train_segmentation.py --config cfg/lifespan_segmentation.yaml --pretraine
    voxels go on the high side. Use native 96³ patches at stride 80 with the
    reference foreground bounds. Only the network's internal global context
    and patch-location tensors are resized. Average overlapping logits.
-3. **Fetal diffusion.** If the selected age group is fetal and the modality is
-   FA or MD, add a learned residual to the Ventral DC score before taking
-   the winning label. This step uses the normalized map and the frozen
-   segmentation logits, with 5, 13 and 25 voxel neighborhoods. The other
-   22 routes bypass the adapter. The JSON field `fetal_diffusion_adapter`
-   indicates whether it ran. A classifier error can change which route is
-   selected. Supply a known group when appropriate.
-4. **Output.** Remove the exact padding and undo the RAS permutation and flips.
+3. **Output.** Remove the exact padding and undo the RAS permutation and flips.
    The uint8 label map retains the input's spatial shape, affine, qform and
    sform. For comparisons with RAS-oriented reference masks, first reorient
    both to the same axes without interpolation.
-
-## Fetal diffusion adaptation
-
-This update targets a label mismatch in fetal diffusion data. The corrected
-source masks encode Ventral DC as 15. In the harmonized output it is 14.
-Source label 14 is excluded as extra-axial CSF. Check this convention before
-training with another dataset.
-
-The original segmentation weights and classifier were frozen. A residual
-network was trained for one epoch on 20 paired fetal dHCP sessions
-(20 FA and 20 MD maps) using AdamW, learning rate 0.00001 and weight decay
-0.01. Each step used up to 4,096 covered voxels from one scan. The loss
-combines soft Dice and weighted binary cross-entropy for the class 14 margin
-against the strongest competing logit. Other class scores stay fixed.
-The final winning label can change when class 14 overtakes another class.
-
-The supplied split contained no separate fetal FA/MD validation examples.
-The following means are **training-set diagnostics** with the fetal group
-supplied. They do not estimate generalization.
-
-| Modality | Ventral DC Dice before | Ventral DC Dice after | Mean 14-region Dice before | Mean 14-region Dice after |
-|---|---:|---:|---:|---:|
-| FA | 0.0025 | 0.8369 | 0.8188 | 0.8783 |
-| MD | 0.0054 | 0.8412 | 0.8236 | 0.8832 |
-
-To fit a fresh adapter using your own authorized source data, place matched
-images and labels under `src_data/FA/dhcp_fetal_FA_img` and
-`src_data/FA/dhcp_fetal_FA_label`, with the equivalent directories for MD.
-Pair `name.nii.gz` with `name_tissue.nii.gz`. The fitting script uses all
-these pairs and creates no new split. It starts a freshly initialized
-adapter on the frozen base logits, bypassing the existing adapter.
-
-```bash
-python fit_adapter.py /path/to/dataset my_segmentation.pth
-```
-
-For a custom build, keep a separate copy of the repository and update
-the segmentation entry in SHA256SUMS for your own trusted file. The distributed checksum only
-accepts the official release weights. MRI data are not included.
 
 ## Regression tests
 
