@@ -1,0 +1,37 @@
+system:
+  project: PROJE
+  exp_name: Lifespan_MAE
+  n_threads: 8
+  ckpt_dir: './MAE_checkpoints'
+  seed: 0
+  wandb: false
+
+train:
+  type: 'mae'
+  lr: 2e-4
+  batch_size: 4
+  epochs: 300
+  niter: 200
+  mask_ratio: 0.75
+  optimizer: 'AdamW'
+  weight_decay: 0.05
+  betas: [0.9, 0.95]
+
+data:
+  normalize: true
+  norm_perc: 99.5
+  remove_bg: true
+  aug: true
+  aug_prob: 0.35
+  patch_size: [96, 96, 96]
+  mae_root: './data/mae_pretraining'
+  mae_domain_file: './cfg/mae_domains.txt'
+  mae_val_domain_file: './cfg/mae_val_domains.txt'
+  mae_test_list: './cfg/test_sub_list.csv'
+model:
+  modalities: ['T1w', 'T2w', 'FA', 'MD']
+  age_groups: ['fetal', 'neonatal', 'infant', 'child', 'adult', 'elderly']
+  moe_type: 'hierarchical'
+  embed_dim: 512
+  load_pretrain: false
+  pretrain_model: "./MAE_checkpoints/best_mae.pth"

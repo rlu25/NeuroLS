@@ -1,0 +1,5 @@
+BrainChart_data.RData
+*.zip
+.DS_Store
+/step1_normative_fitting/Results/
+/step2_centile_scoring/test_brainchart/

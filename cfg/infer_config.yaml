@@ -1,0 +1,87 @@
+data:
+  age_domain_file: ./cfg/age_predict/age_domains.txt
+  age_root: ./data/age_prediction
+  age_train_csv: ./cfg/age_predict/age_train.csv
+  age_val_csv: ./cfg/age_predict/age_val.csv
+  aug: true
+  aug_prob: 0.35
+  extension: .nii.gz
+  mae_domain_file: ./cfg/mae_domains.txt
+  mae_root: ./data/mae_pretraining
+  mae_test_list: ./cfg/test_exclusions.csv
+  mae_val_domain_file: ./cfg/mae_val_domains.txt
+  norm_perc: 99.5
+  normalize: true
+  patch_size:
+  - 96
+  - 96
+  - 96
+  pred_root: ./data/prediction
+  remove_bg: true
+  seg_modality: T2w
+  seg_root: ./data/segmentation
+  src_data: ./data/segmentation/src_data
+  src_demographics: ./data/segmentation/src_data/demographics.csv
+  synthesis_domain_file: ./cfg/synthesis_domains.txt
+  synthesis_root: ./data/synthesis
+  synthesis_train_csv: ./cfg/synthesis_train.csv
+  synthesis_val_csv: ./cfg/synthesis_val.csv
+  tgt_data: ./data/segmentation/tgt_data
+  tgt_demographics: ./data/segmentation/tgt_data/demographics.csv
+  val_data: ./data/segmentation/val_data
+  val_demographics: ./data/segmentation/val_data/demographics.csv
+  val_img: ./data/segmentation/val/images
+  val_label: ./data/segmentation/val/labels
+model:
+  age_groups:
+  - fetal
+  - neonatal
+  - infant
+  - child
+  - adult
+  - elderly
+  depth: 5
+  embed_dim: 512
+  large_scale: true
+  load_pretrain: false
+  modalities:
+  - T1w
+  - T2w
+  - FA
+  - MD
+  moe_type: hierarchical
+  num_age_classes: 6
+  num_classes: 15
+  pretrain_model: ./MAE_checkpoints/best_mae.pth
+system:
+  ckpt_dir: ./segmentation_checkpoints
+  display_winsize: 128
+  exp_name: Lifespan_Segmentation
+  n_threads: 8
+  no_html: false
+  project: PROJ
+  save_nii: true
+  seed: 0
+  wandb: true
+train:
+  batch_size: 1
+  betas:
+  - 0.9
+  - 0.999
+  cls_num: 15
+  cmc_weight: 0.01
+  epochs: 100
+  global_mae_patch: 4
+  local_mae_patch: 8
+  lr: 0.0001
+  mask_ratio: 0.7
+  niter: 200
+  niter_decay: 200
+  optimizer: AdamW
+  patience: 50
+  print_freq: 50
+  save_epoch_freq: 50
+  test_time: false
+  type: mpl
+  warmup: 20
+  weight_decay: 0.01

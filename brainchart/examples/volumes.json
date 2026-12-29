@@ -1,0 +1,18 @@
+{
+  "volumes": {
+    "Ventricles": 21000,
+    "Gray matter": 570000,
+    "White matter": 460000,
+    "Hippocampus": 7900,
+    "Amygdala": 3000,
+    "Caudate": 7500,
+    "Putamen": 10200,
+    "Pallidum": 3100,
+    "Thalamus": 13900,
+    "Accumbens": 1050,
+    "Cerebellar cortex": 114000,
+    "Cerebellar white matter": 27500,
+    "Brainstem": 20900,
+    "Ventral DC": 8000
+  }
+}

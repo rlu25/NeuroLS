@@ -1,0 +1,4 @@
+-r requirements.txt
+wandb==0.22.0
+pandas==2.3.2
+dominate
